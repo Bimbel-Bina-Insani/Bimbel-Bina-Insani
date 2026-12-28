@@ -1,0 +1,46 @@
+<!-- ... existing code ... -->
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <button onclick="switchTab('daftar')" class="flex-1 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs py-2.5 px-4 rounded-xl shadow active:scale-95 transition flex items-center justify-center gap-1.5">
+                                <span>Daftar Sekarang</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                            <button onclick="openDirectWA()" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-semibold text-xs py-2.5 px-4 rounded-xl active:scale-95 transition">
+                                Tanya WA
+                            </button>
+                        </div>
+                        <button onclick="goToPayment('lama')" class="mt-2.5 w-full bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-xs py-2.5 px-4 rounded-xl shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                            <span>💳 Siswa Lama? Bayar / Perpanjang Bulanan</span>
+                        </button>
+                    </div>
+                </div>
+<!-- ... existing code ... -->
+                    <!-- Metode & Informasi Pembayaran Card -->
+                    <div id="payment-section" class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-3">
+<!-- ... existing code ... -->
+            // Optional: preselect program dropdown on Daftar tab
+            if (preselectProgram && tabName === 'daftar') {
+                const selectEl = document.getElementById('program-pilihan');
+                if (selectEl) {
+                    selectEl.value = preselectProgram;
+                    updateClassOptions(preselectProgram);
+                }
+            }
+
+            // Scroll smoothly to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Pintasan langsung ke bagian Pembayaran & otomatis pilih status Siswa Lama / Baru
+        function goToPayment(studentType = 'lama') {
+            switchTab('daftar');
+            setPaymentStudentType(studentType);
+            setTimeout(() => {
+                const paymentEl = document.getElementById('payment-section');
+                if (paymentEl) {
+                    paymentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 120);
+        }
+
+        // Attach click listeners to bottom nav
+<!-- ... existing code ... -->
